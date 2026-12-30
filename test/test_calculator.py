@@ -80,6 +80,10 @@ class Silence(unittest.TestCase):
         result = result_for(Week(40, 200, 0, answers_read=50))
         self.assertEqual((result.status, result.limit), (UNKNOWN, None))
 
+    def test_nothing_found_is_an_unknown_rate_and_not_zero(self):
+        for week in [Week(40, 200, 0), Week(40, 200, 0, answers_read=50)]:
+            self.assertIsNone(result_for(week).wrong_per_person)
+
     def test_no_reports_but_mistakes_in_the_sample_gives_the_sample_limit(self):
         # 4 of 50 read, 200 answers: about 16 wrong, 0.4 a person, 21 / 0.4 = 52.5.
         result = result_for(Week(40, 200, 0, answers_read=50, found_wrong=4))
@@ -120,7 +124,7 @@ class Limits(unittest.TestCase):
 
     def test_a_week_without_users(self):
         result = result_for(Week(0, 0, 0))
-        self.assertEqual((result.status, result.wrong_per_person), (UNKNOWN, 0))
+        self.assertEqual((result.status, result.wrong_per_person), (UNKNOWN, None))
         self.assertIn("Nobody used", explain(result)[1][0])
 
     def test_rounds_down_exactly(self):
@@ -175,6 +179,16 @@ class CommandLine(unittest.TestCase):
             self.assertEqual(done.returncode, 0, done.stderr)
             self.assertIn("Largest group: 52 people (room to grow)", done.stdout)
             self.assertIn("Reports alone would have allowed 280.", done.stdout)
+
+    def test_a_silent_week_does_not_print_a_rate_of_zero(self):
+        with tempfile.TemporaryDirectory() as folder:
+            db = Path(folder) / "sample.db"
+            self.run_file(PYTHON / "sample_data.py", db)
+            fourth = FIRST_MONDAY + timedelta(weeks=3)
+            done = self.run_file(PYTHON / "calculator.py", db, "--week", fourth, "--hours", 10, "--minutes", 20)
+            self.assertIn("Largest group: No number (keep the group as it is)", done.stdout)
+            self.assertIn("Wrong answers per person per week: unknown", done.stdout)
+            self.assertNotIn("0.00", done.stdout)
 
     def test_a_missing_file_is_not_created(self):
         with tempfile.TemporaryDirectory() as folder:

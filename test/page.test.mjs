@@ -26,6 +26,11 @@ test("the ready-made weeks give the numbers the README shows", () => {
   ]);
 });
 
+test("a silent week has no rate instead of a rate of zero", () => {
+  const { name, ...week } = calculator.weeks[3];
+  assert.equal(calculator.run(week, plan).wrong_per_person, null);
+});
+
 test("impossible numbers come back as a sentence, not a crash", () => {
   const { name, ...week } = calculator.weeks[0];
   assert.match(calculator.run({ ...week, answers_read: 500 }, plan).error, /sample cannot be larger/);

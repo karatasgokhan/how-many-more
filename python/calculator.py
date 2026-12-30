@@ -67,8 +67,9 @@ class Result:
     hidden_rate: float | None  # wrong rate a clean sample cannot rule out
 
     @property
-    def wrong_per_person(self) -> float:
-        return self.expected_wrong / self.active_users if self.active_users else 0.0
+    def wrong_per_person(self) -> float | None:
+        """None when nothing was found, because that is not the same as a rate of zero."""
+        return self.expected_wrong / self.active_users if self.expected_wrong else None
 
 
 def hidden_rate(answers_read: int) -> float:
@@ -194,7 +195,8 @@ def main() -> None:
 
     headline, reasons = explain(result)
     print(f"Largest group: {headline} ({LABELS[result.status].lower()})")
-    print(f"Wrong answers per person per week: {result.wrong_per_person:.2f}")
+    rate = result.wrong_per_person
+    print(f"Wrong answers per person per week: {'unknown' if rate is None else f'{rate:.2f}'}")
     print(f"Planned capacity: {plan.planned:g} of {plan.capacity:g} reports a week")
     for reason in reasons:
         print(f"- {reason}")
