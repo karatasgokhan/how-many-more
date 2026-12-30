@@ -5,6 +5,8 @@ number may be used, because a week without reports is not the same as a week
 without mistakes.
 """
 
+from __future__ import annotations
+
 import argparse
 import sqlite3
 from dataclasses import dataclass

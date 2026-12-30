@@ -41,7 +41,7 @@ A clean sample is too small when it could still hide enough wrong answers to fil
 
 ## Run the calculator
 
-You need Python 3.10 or newer and nothing else.
+You need Python 3.11 or newer and nothing else.
 
 ```sh
 python3 python/sample_data.py sample.db
