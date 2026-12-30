@@ -1,10 +1,12 @@
 # How many more
 
+**[Try it in your browser](https://karatasgokhan.github.io/how-many-more/)**, with no setup. The page starts Python in your browser and sends nothing you type.
+
 An internal AI assistant works for 40 people and management wants to open it to 400. This calculator says how many people it can open to next, based on how many wrong answers the team can look into and reply to in a week.
 
 The counting is written in **SQL** and the decision in **Python**. The page runs the same two files in the browser with [Pyodide](https://pyodide.org), so there is no server and no second version of the calculation.
 
-The idea is a proposal to try, not a method proven in a real rollout. All sample data is fictional.
+It accompanies the article [Work out your fix capacity before rolling out an AI assistant](https://gokhankaratas.com/en/blog/enterprise-ai-trust), also available [in Turkish](https://gokhankaratas.com/tr/blog/enterprise-ai-trust). The idea is a proposal to try, not a method proven in a real rollout. All sample data is fictional.
 
 ![The calculator for a week in which people stopped reporting: 52 people, room to grow, with a note that reports alone would have allowed 280](docs/screenshot.png)
 
