@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How many more</title>
+    <meta
+      name="description"
+      content="A small calculator that sizes the next rollout group of an internal AI assistant from the wrong answers a team can look into each week."
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>How many more</h1>
+      <p>
+        An internal AI assistant is about to open to more people. This page works out how many, from
+        the wrong answers your team has time to look into and reply to each week.
+      </p>
+    </header>
+
+    <section aria-labelledby="examples-title">
+      <h2 id="examples-title">Four weeks from a fictional company</h2>
+      <div id="presets" class="presets"></div>
+    </section>
+
+    <main>
+      <form id="form" class="card" aria-labelledby="week-title">
+        <fieldset id="fields" disabled>
+          <h2 id="week-title">The week</h2>
+          <p class="help">Change any number to try your own.</p>
+          <div class="inputs">
+            <label>People who used it<input name="active_users" type="number" inputmode="numeric" min="0" value="40" /></label>
+            <label>Answers it gave<input name="answers" type="number" inputmode="numeric" min="0" value="200" /></label>
+            <label>Wrong answers reported<input name="reports" type="number" inputmode="numeric" min="0" value="12" /></label>
+          </div>
+
+          <h3>Random sample</h3>
+          <p class="help">Answers someone picked at random and read, reported or not.</p>
+          <div class="inputs">
+            <label>Answers read<input name="answers_read" type="number" inputmode="numeric" min="0" value="0" /></label>
+            <label>Wrong among them<input name="found_wrong" type="number" inputmode="numeric" min="0" value="0" /></label>
+          </div>
+
+          <h3>Your team</h3>
+          <div class="inputs">
+            <label>Hours a week, everyone together<input name="hours" type="number" inputmode="decimal" min="0" step="0.5" value="10" /></label>
+            <label>Minutes per report, reply included<input name="minutes" type="number" inputmode="numeric" min="1" value="20" /></label>
+            <label>Percent of that time to plan with<input name="margin" type="number" inputmode="numeric" min="1" max="100" value="70" /></label>
+            <label>Group you want to open to<input name="wanted" type="number" inputmode="numeric" min="1" value="400" /></label>
+          </div>
+        </fieldset>
+      </form>
+
+      <section id="result" class="card" aria-labelledby="result-title">
+        <h2 id="result-title">Largest group you can look after</h2>
+        <p id="loading">Starting Python in your browser. This is a download of about 6 MB the first time.</p>
+        <p id="error" class="error" role="alert"></p>
+        <div id="answer" hidden>
+          <div aria-live="polite">
+            <p id="headline" class="headline"></p>
+            <p id="label" class="label"></p>
+            <ul id="reasons" class="reasons"></ul>
+          </div>
+
+          <h3>Wrong answers to expect</h3>
+          <p id="bars-empty" class="help">There is nothing to estimate from this week.</p>
+          <dl id="bars" class="bars"></dl>
+          <p id="bars-key" class="key"><b></b>Time you plan with: <span id="planned"></span></p>
+          <p id="needed"></p>
+        </div>
+      </section>
+    </main>
+
+    <details class="card">
+      <summary>The query behind the number</summary>
+      <p>
+        Your numbers are written as rows into a small SQLite database in this tab. This query counts
+        them back, and Python decides whether the result can be used.
+      </p>
+      <pre tabindex="0"><code id="sql"></code></pre>
+    </details>
+
+    <footer>
+      <p>
+        Nothing you type leaves this browser. The calculation is a proposal to try, not a method
+        proven in a real rollout. 70 percent is a starting point, not a measured value.
+      </p>
+    </footer>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

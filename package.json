@@ -1,0 +1,14 @@
+{
+  "name": "how-many-more",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && python3 -m http.server 8000 --bind 127.0.0.1 --directory dist",
+    "test": "python3 -m unittest discover test && node --test"
+  },
+  "dependencies": {
+    "pyodide": "314.0.8"
+  }
+}
